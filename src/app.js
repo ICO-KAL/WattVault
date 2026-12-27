@@ -1,6 +1,9 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import { fileURLToPath } from 'node:url';
+import { connectToMongo } from './backend/DataBase/mongo.js';
+import userRouter from './backend/routers/user.js';
+import adminRouter from './backend/routers/admin.js';
 
 const app = express();
 const projectRoot = fileURLToPath(new URL('../', import.meta.url));
@@ -12,6 +15,8 @@ app.get('/api/status', (req, res) => {
 });
 
 // aca abajo colocar api de la base de datos
+app.use('/api/users', userRouter);
+app.use('/api/admin', adminRouter);
 
 app.use('/api', (req, res) => {
     res.status(404).json({ error: 'Ruta de API no encontrada' });
@@ -24,6 +29,7 @@ async function startServer() {
         quiet: true,
     });
     if (config.error) throw config.error;
+    await connectToMongo();
 
     const port = config.parsed.PORT;
     if (!port || !/^[0-9]+$/.test(port) || Number(port) < 1 || Number(port) > 65535) {

@@ -1,7 +1,11 @@
 import jwt from 'jsonwebtoken';
 
 const generateToken = (user) => {
-    return jwt.sign({ id: user.id, username: user.username }, process.env.JWT_SECRET, { expiresIn: '1h' });
+    return jwt.sign({
+        id: user.id || user._id,
+        username: user.username,
+        role: user.role || 'user'
+    }, process.env.JWT_SECRET, { expiresIn: '1h' });
 }
 
 const authenticateToken = (req, res, next) => {
@@ -13,9 +17,16 @@ const authenticateToken = (req, res, next) => {
         const decoded = jwt.verify(token, process.env.JWT_SECRET);
         req.user = decoded;
         next();
-    } catch (err) {
+    } catch {
         res.status(403).json({ error: 'Invalid token' });
     }
 }
 
-export { generateToken, authenticateToken };
+const authorizeAdmin = (req, res, next) => {
+    if (req.user?.role !== 'admin') {
+        return res.status(403).json({ error: 'Admin access required' });
+    }
+    next();
+};
+
+export { generateToken, authenticateToken, authorizeAdmin };
