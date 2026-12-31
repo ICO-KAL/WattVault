@@ -1,5 +1,17 @@
 # React + Vite
 
+## Inicio
+
+Configura `PORT` en el archivo `.env` con un puerto entre 1 y 65535.
+Ejecuta `npm run dev` desde la carpeta `react` y abre
+`http://localhost:<PORT>`. Express inicia el frontend y expone la ruta
+`/api/status` para comprobar la comunicación. Las futuras rutas de la base
+de datos se pueden agregar en `src/app.js` antes del marcador de rutas no
+encontradas; todavía no hay una conexión a la base de datos.
+
+Para servir la versión compilada, ejecuta `npm run build`, establece
+`NODE_ENV=production` y ejecuta `npm start`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:
